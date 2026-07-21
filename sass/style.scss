@@ -1,0 +1,273 @@
+@use "sass:math";
+
+// Color
+$white: #fff;
+$black: #000;
+$grey-500: #969fad;
+$grey-900: #262e38;
+$grey-950: #131518;
+$orange-500: #fc7614;
+$gradient: linear-gradient(135deg, #232a34, #181e27);
+
+// typography
+$font-size-base: 16px;
+$font-family: "Overpass", sans-serif;
+$font-weight-regular: 400;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Breakpoints
+$breakpoints: (
+  mobile: 23.4375em,
+  // 375px
+  tablet: 48em,
+  // 768px
+  desktop: 90em, // 1440px
+);
+
+// Mixin
+@mixin mq($device) {
+  @media (min-width: map-get($breakpoints, $device)) {
+    @content;
+  }
+}
+
+@function rem($px) {
+  $v-px: math.div($px, $px * 0 + 1);
+  $v-base: math.div($font-size-base, $font-size-base * 0 + 1);
+
+  @return math.div($v-px, $v-base) * 1rem;
+}
+
+// Text Presets (Mixins)
+@mixin text-preset-1 {
+  font-family: $font-family;
+  font-size: rem(28);
+  line-height: rem(35);
+  letter-spacing: rem(0);
+  font-weight: $font-weight-bold;
+}
+
+@mixin text-preset-2 {
+  font-family: $font-family;
+  font-size: rem(24);
+  line-height: rem(30);
+  letter-spacing: rem(0);
+  font-weight: $font-weight-bold;
+}
+
+@mixin text-preset-3 {
+  font-family: $font-family;
+  font-size: rem(16);
+  line-height: rem(24);
+  letter-spacing: rem(0.2);
+  font-weight: $font-weight-bold;
+}
+
+@mixin text-preset-4-bold {
+  font-family: $font-family;
+  font-size: rem(15);
+  line-height: rem(19);
+  letter-spacing: rem(2);
+  font-weight: $font-weight-bold;
+}
+
+@mixin text-preset-4-regular {
+  font-family: $font-family;
+  font-size: rem(15);
+  line-height: rem(24);
+  letter-spacing: rem(0);
+  font-weight: $font-weight-regular;
+}
+
+@mixin text-preset-5-bold {
+  font-family: $font-family;
+  font-size: rem(14);
+  line-height: rem(18);
+  letter-spacing: rem(1.87);
+  font-weight: $font-weight-bold;
+}
+
+@mixin text-preset-5-semibold {
+  font-family: $font-family;
+  font-size: rem(14);
+  line-height: rem(24);
+  letter-spacing: rem(0.17);
+  font-weight: $font-weight-semibold;
+}
+
+@mixin text-preset-5-regular {
+  font-family: $font-family;
+  font-size: rem(14);
+  line-height: rem(22);
+  letter-spacing: rem(0);
+  font-weight: $font-weight-regular;
+}
+
+// Spacing
+$spacing-0: rem(0);
+$spacing-100: rem(8);
+$spacing-200: rem(16);
+$spacing-300: rem(24);
+$spacing-400: rem(32);
+$spacing-500: rem(40);
+$spacing-1300: rem(104);
+$spacing-1700: rem(136);
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: $black;
+  color: $grey-500;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+main {
+  padding: 0 rem(24);
+}
+
+.card {
+  max-width: rem(412);
+  width: 100%;
+  background: $gradient;
+  display: flex;
+  flex-direction: column;
+  padding: rem(24);
+  gap: rem(24);
+  border-radius: rem(30);
+
+  @include mq(tablet) {
+    padding: rem(32) rem(24);
+    gap: rem(32);
+  }
+}
+
+.card__icon {
+  background: $grey-900;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: rem(40);
+  height: rem(40);
+
+  @include mq(tablet) {
+    width: rem(48);
+    height: rem(48);
+  }
+}
+
+.card__content {
+  display: flex;
+  flex-direction: column;
+  gap: rem(16);
+}
+
+.card__title {
+  @include text-preset-2;
+  color: $white;
+
+  @include mq(tablet) {
+    @include text-preset-1;
+  }
+}
+
+.card__text {
+  @include text-preset-5-regular;
+
+  @include mq(tablet) {
+    @include text-preset-4-regular;
+  }
+}
+
+.card__rating {
+  display: flex;
+  justify-content: space-between;
+}
+
+.rating-selection {
+  color: $grey-500;
+  background: $grey-900;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  @include text-preset-5-bold;
+  width: rem(42);
+  height: rem(42);
+
+  @include mq(tablet) {
+    @include text-preset-3;
+    width: rem(51);
+    height: rem(51);
+  }
+
+  &:hover {
+    background: $white;
+  }
+
+  &.is-active {
+    background: $orange-500;
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.card__submit {
+  background: $orange-500;
+  max-width: 100%;
+  width: 100%;
+  border-radius: rem(22.5);
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  @include text-preset-5-bold;
+  padding: rem(16) 0;
+
+  @include mq(tablet) {
+    @include text-preset-5-semibold;
+    padding: rem(6) 0;
+  }
+
+  &:hover {
+    background: $white;
+  }
+}
+
+// Thank you Page
+.is-hidden {
+  display: none;
+}
+
+.card--success {
+  text-align: center;
+  align-items: center;
+
+  @include mq(tablet) {
+    padding: rem(40) rem(36); // Figma says 32px, measured 36px
+  }
+}
+
+.card__illustration {
+  max-width: rem(144);
+  width: 100%;
+  height: auto;
+}
+
+.card__badge {
+  color: $orange-500;
+  background: $grey-900;
+  padding: rem(6) rem(12);
+  border-radius: rem(22.5);
+  @include text-preset-5-regular;
+
+  @include mq(tablet) {
+    @include text-preset-4-regular;
+  }
+}
